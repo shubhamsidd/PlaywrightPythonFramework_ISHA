@@ -2,6 +2,8 @@
 import pytest
 from playwright.sync_api import Page, expect
 
+from pages.home import Homepage
+
 
 @pytest.mark.smoke
 def test_homeUI(page : Page, applicationNavigation):
@@ -10,6 +12,7 @@ def test_homeUI(page : Page, applicationNavigation):
 
 
 def test_validationHomeScreenElements(page : Page, applicationNavigation):
-    expect(page.get_by_role("link", name="Amazon.in")).to_be_visible(timeout=3000)
-    expect(page.get_by_role("searchbox", name="Search Amazon.in")).to_be_visible(timeout=3000)
-    expect(page.get_by_role("link", name="items in cart")).to_be_visible(timeout=3000)
+    homePageobj = Homepage(page)
+    homePageobj.validateAmazonLogo()
+    homePageobj.validateSearchBoxVisiblity()
+    homePageobj.validateCartIconVisiblity()
