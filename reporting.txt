@@ -1,0 +1,16 @@
+html
+
+pip install pytest-html
+
+ --html=report.html
+
+ start report.html
+
+
+Allure
+
+pip install allure-pytest
+
+Pytest --alluredir=allure-results  = cmd command
+
+allure serve allure-results  - For waitching report

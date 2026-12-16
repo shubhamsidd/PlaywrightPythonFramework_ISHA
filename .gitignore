@@ -1,0 +1,4 @@
+allure-results
+assets
+.pytest_cache
+report.html
