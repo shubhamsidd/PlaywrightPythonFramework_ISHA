@@ -2,3 +2,6 @@ allure-results
 assets
 .pytest_cache
 report.html
+allure-results1
+.pytest_cache
+pages\__pycache__
