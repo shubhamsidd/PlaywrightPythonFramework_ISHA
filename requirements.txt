@@ -5,3 +5,4 @@ pytest-rerunfailures
 pytest-playwright
 pytest-html
 allure-pytest
+openpyxl

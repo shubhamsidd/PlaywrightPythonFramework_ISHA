@@ -5,12 +5,8 @@ from playwright.sync_api import expect
 class AuthPage:
     def __init__(self, page):
         self.page = page
-        self.sign_in_link = page.get_by_role(
-            "link", name="Hello, sign in Account & Lists"
-        )
-        self.username_field = page.get_by_role(
-            "textbox", name="Enter mobile number or email"
-        )
+        self.sign_in_link = page.get_by_role("link", name="Hello, sign in Account & Lists")
+        self.username_field = page.get_by_role("textbox", name="Enter mobile number or email")
         self.continue_button = page.get_by_role("button", name="Continue")
         self.password_field = page.get_by_role("textbox", name="Password")
         self.sign_in_button = page.get_by_role("button", name="Sign in")

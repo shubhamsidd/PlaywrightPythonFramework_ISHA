@@ -5,3 +5,6 @@ report.html
 allure-results1
 .pytest_cache
 pages\__pycache__
+.env.dev
+.env.prod
+.env.test
