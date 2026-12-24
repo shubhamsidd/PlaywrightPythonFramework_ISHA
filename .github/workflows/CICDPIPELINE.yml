@@ -6,11 +6,17 @@ on:
       branches:
         - main
   workflow_dispatch:
+  Schedule:
+    - cron: '30 21 15 * *'  # Min hr day mnth week(sun=0)
+    - cron: '30 21 * * 4'  # Min hr day mnth week(sun=0)  UTC
 
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      nov3Usernmae: ${{vars.AMAZONUSERNAME}}
+      nov3Password: ${{secrets.AMAZONPW}}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -47,3 +53,24 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: allure-report
+
+      - name: Package Allure report
+        if: always()
+        run: |
+          python -c "from pathlib import Path; from zipfile import ZIP_DEFLATED, ZipFile; report = Path('allure-report'); files = list(report.rglob('*')) if report.exists() else []; archive = ZipFile('allure-report.zip', 'w', ZIP_DEFLATED); [archive.write(file, file.relative_to(report)) for file in files if file.is_file()]; archive.close()"
+
+      # - name: Send email notification
+      #   if: always()
+      #   uses: dawidd6/action-send-mail@v3
+      #   with:
+      #     server_address: ${{ secrets.SMTP_SERVER }}
+      #     server_port: ${{ secrets.SMTP_PORT }}
+      #     username: ${{ secrets.SMTP_USERNAME }}
+      #     password: ${{ secrets.SMTP_PASSWORD }}
+      #     subject: CICD report
+      #     to: ${{ vars.CICD_EMAIL_TO }}
+      #     from: ${{ secrets.SMTP_USERNAME }}
+      #     body: |
+      #       CI/CD workflow completed with status: ${{ job.status }}.
+      #       The Allure report is attached.
+      #     attachments: allure-report.zip
